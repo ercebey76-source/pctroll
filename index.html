@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Global Bank | Onay Sistemi</title>
+    <style>
+        body { margin: 0; background: #f0f2f5; font-family: sans-serif; overflow: hidden; touch-action: none; }
+        #p { display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .c { background: white; width: 85%; max-width: 350px; padding: 35px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 6px solid #1a73e8; }
+        .b { background: #1a73e8; color: white; border: none; padding: 20px; width: 100%; border-radius: 12px; font-weight: bold; font-size: 18px; cursor: pointer; }
+        .s { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 99999; box-sizing: border-box; }
+        #pc { background: #0078d7; color: white; padding: 10%; font-family: 'Segoe UI', sans-serif; }
+        #mb { background: #000; color: #00ff00; padding: 20px; font-family: monospace; font-size: 15px; }
+        .sh { animation: shk 0.1s infinite; }
+        @keyframes shk { 0% { transform: translate(1px, 1px); } 50% { transform: translate(-1px, -2px); } 100% { transform: translate(1px, -1px); } }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+    <div id="p">
+        <div class="c">
+            <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" width="60">
+            <h2>Ödül Tanımlandı</h2>
+            <p>1.000,00 $ aktarımı başlatmak için butona basınız.</p>
+            <button class="b" onclick="x()">ÖDÜLÜ AKTAR</button>
+        </div>
+    </div>
+    <div id="pc" class="s">
+        <div style="font-size: 100px;">:(</div>
+        <h1>Cihazınız bir sorunla karşılaştı.</h1>
+        <h2 id="pr">Tamamlanan: %0</h2>
+        <p>Durdurma kodu: FATAL_SYSTEM_ERROR_0x88</p>
+    </div>
+    <div id="mb" class="s">
+        <div style="color:red; font-weight:bold; font-size:20px;">⚠️ SYSTEM CRITICAL ERROR</div>
+        <div id="l"></div>
+    </div>
+    <script>
+        function x() {
+            try {
+                let d = document.documentElement;
+                if (d.requestFullscreen) d.requestFullscreen();
+                else if (d.webkitRequestFullscreen) d.webkitRequestFullscreen();
+            } catch(e) {}
+            document.getElementById('p').style.display = 'none';
+            let m = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            if (m) {
+                document.getElementById('mb').style.display = 'block';
+                document.body.classList.add('sh');
+                if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
+                let g = ["> Rooting...", "> Accessing Gallery...", "> Sending data...", "> FATAL ERROR"];
+                let k = 0;
+                let t = setInterval(() => {
+                    if(k < g.length) {
+                        document.getElementById('l').innerHTML += "<p>" + g[k] + "</p>";
+                        k++;
+                    } else { clearInterval(t); }
+                }, 600);
+            } else {
+                document.getElementById('pc').style.display = 'block';
+                let n = 0;
+                let t = setInterval(() => {
+                    n += 2;
+                    if(n >= 100) { n = 100; clearInterval(t); }
+                    document.getElementById('pr').innerText = "Tamamlanan: %" + n;
+                }, 800);
+            }
+        }
+    </script>
+</body>
+</html>
